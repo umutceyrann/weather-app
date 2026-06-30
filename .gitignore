@@ -11,6 +11,6 @@ scratchpad/
 # Bağımlılık (bu proje CDN kullanır; npm gerekmez)
 node_modules/
 
-# API anahtarı — config.js yerel kalır, repoya GÖNDERİLMEZ.
-# (Şablon: config.example.js commit'lenir.)
+# API anahtarı — config.js repoya GÖNDERİLMEZ (yerel kalır).
+# Netlify'da deploy sırasında OWM_API_KEY env değişkeninden üretilir (bkz. netlify.toml).
 config.js

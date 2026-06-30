@@ -1,0 +1,9 @@
+# Netlify yapılandırması
+# Deploy sırasında config.js, OWM_API_KEY ortam değişkeninden üretilir.
+# Anahtarı Netlify panelinden tanımlayın:
+#   Site settings → Environment variables → OWM_API_KEY = <openweathermap anahtarınız>
+# Böylece anahtar repoya hiç girmez; sadece deploy edilen statik dosyada bulunur.
+
+[build]
+  publish = "."
+  command = "printf \"window.OWM_CONFIG = { key: '%s' };\\n\" \"$OWM_API_KEY\" > config.js"
