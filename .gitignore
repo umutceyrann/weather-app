@@ -1,0 +1,16 @@
+# OS / editör
+.DS_Store
+Thumbs.db
+*.log
+
+# Geçici / test çıktıları
+.playwright-mcp/
+*.tmp
+scratchpad/
+
+# Bağımlılık (bu proje CDN kullanır; npm gerekmez)
+node_modules/
+
+# API anahtarı — config.js yerel kalır, repoya GÖNDERİLMEZ.
+# (Şablon: config.example.js commit'lenir.)
+config.js

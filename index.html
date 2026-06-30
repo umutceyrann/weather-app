@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f5f2" />
+  <title>weather-app taslak</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AirMap TR" />
+
+  <!-- Tipografi: Bricolage Grotesque (başlık) · Hanken Grotesk (gövde) · IBM Plex Mono (veri) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap"
+  />
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Üst durum şeridi (renk = anlık hava kalitesi) -->
+  <div id="stripe" class="stripe is-waiting"></div>
+
+  <div class="sheet">
+    <!-- Künye -->
+    <header class="masthead">
+      <div class="brand">AirMap<span>TR</span></div>
+      <div class="masthead-right">
+        <div class="loc">
+          <span class="loc-dot" aria-hidden="true"></span>
+          <span id="loc-name">—</span>
+        </div>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Dil değiştir">EN</button>
+      </div>
+    </header>
+    <p class="tagline" data-i18n="tagline">Soluduğun havanın kalitesi — tarayıcıda, kurulumsuz.</p>
+
+    <div class="grid">
+      <!-- Sol: okuma + veri (ADIM 4-5) -->
+      <section class="col-read">
+        <!-- AQI okuması: swatch + kategori -->
+        <div class="reading">
+          <div id="swatch" class="swatch is-waiting">
+            <span id="aqi-value" class="swatch-num">—</span>
+            <span class="swatch-cap">AQI</span>
+          </div>
+          <div class="reading-text">
+            <span class="eyebrow" data-i18n="aqiEyebrow">Hava Kalitesi İndeksi</span>
+            <h1 id="aqi-label" class="headline" data-i18n="waiting">Veri bekleniyor</h1>
+            <p id="aqi-desc" class="lede"></p>
+          </div>
+        </div>
+
+        <!-- İmza: ölçüm cetveli 1–5 -->
+        <div class="ruler" aria-hidden="true">
+          <div class="ruler-track"><div id="ruler-fill" class="ruler-fill"></div></div>
+          <div class="ruler-ticks">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+          </div>
+          <div class="ruler-legend"><span data-i18n="scaleLow">İyi</span><span data-i18n="scaleHigh">Çok sağlıksız</span></div>
+        </div>
+
+        <p id="status-bar" class="status"><span id="status-text">Konum alınıyor…</span></p>
+
+        <!-- Kirletici tablosu -->
+        <section class="block">
+          <h2 class="block-title" data-i18n="pollutants">Kirleticiler</h2>
+          <div id="aqi-pollutants" class="table"></div>
+        </section>
+
+        <!-- Hava durumu (ADIM 5) -->
+        <section class="block" id="weather-card">
+          <h2 class="block-title" data-i18n="weather">Hava Durumu</h2>
+          <div class="w-head">
+            <img id="weather-icon" class="w-icon" alt="" width="48" height="48" hidden />
+            <span id="weather-temp" class="w-temp">—</span>
+            <span id="weather-desc" class="w-desc"></span>
+          </div>
+          <div id="weather-stats" class="table"></div>
+        </section>
+      </section>
+
+      <!-- Sağ: harita "şekil" olarak çerçeveli (ADIM 1-2) -->
+      <aside class="col-map">
+        <figure class="map-figure">
+          <div id="map" class="map"></div>
+          <figcaption data-i18n="figcaption">Konumunuz — haritaya dokunarak başka bir nokta seçin.</figcaption>
+        </figure>
+      </aside>
+    </div>
+
+    <footer class="colophon" data-i18n="colophon">Veri: OpenWeatherMap · Harita: CARTO &amp; OpenStreetMap · Açık kaynak PWA</footer>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  ></script>
+  <!-- Motion One (Framer Motion'ın vanilla halefi) -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js"></script>
+
+  <!-- Yerel API anahtarı (config.js .gitignore'dadır; yoksa app.js uyarı gösterir) -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
